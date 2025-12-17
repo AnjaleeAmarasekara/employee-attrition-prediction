@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Attrition Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Employee Attrition Prediction</h1>
+
+    <a href="/dashboard" class="btn-dashboard">📊 View HR Analytics Dashboard</a>
+
+    <form action="/predict" method="post">
+
+        <input type="number" name="Age" placeholder="Age (18–65)" min="18" max="65" required>
+        <input type="number" name="JobSatisfaction" placeholder="Job Satisfaction (1–4)" min="1" max="4" required>
+        <input type="number" name="MonthlyIncome" placeholder="Monthly Income" min="1000" required>
+        <input type="number" name="YearsAtCompany" placeholder="Years at Company" min="0" required>
+        <input type="number" name="DistanceFromHome" placeholder="Distance from Home (km)" min="0" required>
+
+        <select name="OverTime" required>
+            <option value="">OverTime?</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <button type="submit">Predict Attrition</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="prediction-text">{{ prediction_text }}</div>
+    {% endif %}
+
+    {% if risk_percent is defined %}
+        <div class="risk-box">
+            <div class="prediction-text {{ risk_level | lower }}">
+                Attrition Risk: {{ risk_percent }}% ({{ risk_level }} Risk)
+            </div>
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="prediction-text" style="color:red;">
+            {{ error_message }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
